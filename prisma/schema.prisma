@@ -1,0 +1,16 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Agenda {
+  id       Int    @id @default(autoincrement())
+  nome     String
+  telefone String @unique
+  email    String
+  userId   String
+}
